@@ -21,6 +21,17 @@ The one-sentence invariant (from [`SPEC.md`](./SPEC.md) §0):
 > running in its own isolated workspace — and that the agent can verify its own
 > work before a human ever looks at it.
 
+## Built with Grok
+
+Hercules uses Grok Build as its default coding-agent adapter. The daemon selects `grok` when `HERCULES_ADAPTER` is unset, and you can set `HERCULES_ADAPTER=grok` to pin it.
+
+```bash
+pnpm install
+pnpm build
+HERCULES_ADAPTER=grok pnpm start /tmp/hercules-control
+```
+
+Before `pnpm start`, copy `examples/control-repo` into its own git repository. See [Quick start](#quick-start) for those commands.
 
 ![Hercules demo — desk → review → approve → control-repo git](./docs/images/demo.gif)
 
